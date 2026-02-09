@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Haven - Online Book Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+</head>
+<body>
+    <!-- Book Splash Screen -->
+    <div class="book-splash" id="book-splash">
+        <div class="splash-background"></div>
+        <div class="book-container">
+            <div class="book">
+                <div class="book-cover-front">
+                    <div class="book-content">
+                        <h1>📚</h1>
+                        <h2>Book Haven</h2>
+                        <p>Your Favorite Online Bookstore</p>
+                    </div>
+                </div>
+                <div class="book-cover-back">
+                    <div class="loading-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-book"></i>
+                Book Haven
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#books">Books</a></li>
+                <li><a href="#authors">Authors</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li class="cart-icon">
+                    <a href="#cart" id="cart-toggle">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <button class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Header/Hero Section -->
+    <header class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Discover Your Next Favorite Book</h1>
+                <p>Explore thousands of books from best-selling authors. Free delivery on orders over $25.</p>
+                <a href="#books" class="btn btn-primary">Browse Books</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Books on a shelf">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content container">
+        <!-- Book Catalog Section -->
+        <section class="book-catalog" id="books">
+            <h2 class="section-title">Featured Books</h2>
+            <div class="filter-controls">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="fiction">Fiction</button>
+                <button class="filter-btn" data-filter="non-fiction">Non-Fiction</button>
+                <button class="filter-btn" data-filter="sci-fi">Sci-Fi</button>
+                <button class="filter-btn" data-filter="biography">Biography</button>
+            </div>
+            
+            <div class="book-grid" id="book-container">
+                <!-- Books will be dynamically loaded here -->
+            </div>
+        </section>
+
+        <!-- Authors Section -->
+        <section class="authors-section" id="authors">
+            <h2 class="section-title">Popular Authors</h2>
+            <div class="authors-grid">
+                <div class="author-card">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Author John Green">
+                    <h3>John Green</h3>
+                    <p>Best-selling author of young adult fiction</p>
+                    <div class="author-books">
+                        <span class="book-count">12 Books</span>
+                    </div>
+                </div>
+                
+                <div class="author-card">
+                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Author Sarah J. Maas">
+                    <h3>Sarah J. Maas</h3>
+                    <p>Fantasy and young adult fiction writer</p>
+                    <div class="author-books">
+                        <span class="book-count">8 Books</span>
+                    </div>
+                </div>
+                
+                <div class="author-card">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Author Brandon Sanderson">
+                    <h3>Brandon Sanderson</h3>
+                    <p>Epic fantasy and science fiction author</p>
+                    <div class="author-books">
+                        <span class="book-count">25 Books</span>
+                    </div>
+                </div>
+                
+                <div class="author-card">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1064&q=80" alt="Author Emily Henry">
+                    <h3>Emily Henry</h3>
+                    <p>Contemporary romance novelist</p>
+                    <div class="author-books">
+                        <span class="book-count">6 Books</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section class="reviews-section" id="reviews">
+            <h2 class="section-title">Customer Reviews</h2>
+            <div class="reviews-container">
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Reviewer">
+                        <div>
+                            <h4>Michael Rodriguez</h4>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"The best online bookstore I've used. Fast delivery and excellent packaging. My books arrived in perfect condition."</p>
+                    <span class="review-date">June 15, 2023</span>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://images.unsplash.com/photo-1554151228-14d9def656e4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Reviewer">
+                        <div>
+                            <h4>Sophia Williams</h4>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Great selection of books and easy navigation. I love the author bios and reader reviews. Helped me choose my next read!"</p>
+                    <span class="review-date">May 28, 2023</span>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Reviewer">
+                        <div>
+                            <h4>David Chen</h4>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Excellent customer service when I had an issue with my order. They resolved it quickly. Will definitely shop here again."</p>
+                    <span class="review-date">April 10, 2023</span>
+                </div>
+            </div>
+            
+            <!-- Review Form -->
+            <div class="review-form">
+                <h3>Write a Review</h3>
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <input type="text" id="reviewerName" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="reviewText" placeholder="Your Review" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <div class="rating-input">
+                            <span>Rating: </span>
+                            <div class="stars-input">
+                                <i class="far fa-star" data-rating="1"></i>
+                                <i class="far fa-star" data-rating="2"></i>
+                                <i class="far fa-star" data-rating="3"></i>
+                                <i class="far fa-star" data-rating="4"></i>
+                                <i class="far fa-star" data-rating="5"></i>
+                            </div>
+                            <input type="hidden" id="ratingValue" value="5">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-secondary">Submit Review</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Custom Notification Popup Modal -->
+    <div class="notification-modal" id="notification-modal">
+        <div class="notification-content">
+            <div class="notification-icon" id="notification-icon"></div>
+            <h3 id="notification-title">Message</h3>
+            <p id="notification-message">Your message here</p>
+            <button class="btn btn-primary" id="notification-close-btn">OK</button>
+        </div>
+    </div>
+
+    <!-- Book Detail Modal -->
+    <div class="book-detail-modal" id="book-detail-modal">
+        <div class="detail-overlay" id="detail-overlay"></div>
+        <div class="detail-content">
+            <button class="detail-close" id="detail-close">&times;</button>
+            
+            <div class="detail-container">
+                <!-- Image Gallery Section -->
+                <div class="detail-image-section">
+                    <div class="image-gallery">
+                        <div class="gallery-main">
+                            <img id="detail-main-image" src="" alt="Book Cover">
+                        </div>
+                        <div class="gallery-controls">
+                            <button class="gallery-btn prev-btn" id="prev-image">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <div class="image-counter">
+                                <span id="current-image">1</span> / <span id="total-images">5</span>
+                            </div>
+                            <button class="gallery-btn next-btn" id="next-image">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Details Section -->
+                <div class="detail-info-section">
+                    <div class="detail-header">
+                        <h1 id="detail-title">Book Title</h1>
+                        <p class="detail-author" id="detail-author">by Author Name</p>
+                    </div>
+
+                    <!-- Rating -->
+                    <div class="detail-rating">
+                        <div class="stars" id="detail-stars"></div>
+                        <span class="rating-value" id="detail-rating-value">4.5</span>
+                        <span class="rating-count">(256 Reviews)</span>
+                    </div>
+
+                    <!-- Price Section -->
+                    <div class="detail-price-section">
+                        <div class="price-container">
+                            <span class="price-label">Price:</span>
+                            <span class="price" id="detail-price">$24.99</span>
+                        </div>
+                        <div class="discount-badge" id="discount-badge" style="display: none;">
+                            <span id="discount-percent">-20%</span>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="detail-description">
+                        <h3>Description</h3>
+                        <p id="detail-description">Book description goes here...</p>
+                    </div>
+
+                    <!-- Book Info -->
+                    <div class="detail-book-info">
+                        <div class="info-row">
+                            <span class="info-label">Category:</span>
+                            <span class="info-value" id="detail-category">Fiction</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Language:</span>
+                            <span class="info-value">English</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Format:</span>
+                            <span class="info-value">Paperback</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Pages:</span>
+                            <span class="info-value" id="detail-pages">320</span>
+                        </div>
+                    </div>
+
+                    <!-- Quantity Selector -->
+                    <div class="quantity-selector">
+                        <label>Quantity:</label>
+                        <div class="quantity-control">
+                            <button class="qty-btn" id="qty-decrease">-</button>
+                            <input type="number" id="detail-quantity" value="1" min="1" max="10">
+                            <button class="qty-btn" id="qty-increase">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="detail-actions">
+                        <button class="btn btn-primary btn-large" id="detail-add-to-cart">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                        <button class="btn btn-secondary btn-large" id="detail-buy-now">
+                            <i class="fas fa-credit-card"></i> Buy Now
+                        </button>
+                    </div>
+
+                    <!-- Stock Info -->
+                    <div class="stock-info">
+                        <p><i class="fas fa-check-circle"></i> In Stock (12 available)</p>
+                        <p><i class="fas fa-truck"></i> Free Delivery on orders over $25</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="payment-modal" id="payment-modal">
+        <div class="payment-content">
+            <div class="payment-header">
+                <h2>Select Payment Method</h2>
+                <button class="close-payment" id="close-payment">&times;</button>
+            </div>
+            <div class="payment-body">
+                <div class="payment-options">
+                    <div class="payment-option card-payment">
+                        <input type="radio" id="card-option" name="payment-method" value="card" checked>
+                        <label for="card-option">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Debit/Credit Card</span>
+                        </label>
+                    </div>
+                    <div class="payment-option upi-payment">
+                        <input type="radio" id="upi-option" name="payment-method" value="upi">
+                        <label for="upi-option">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>UPI</span>
+                        </label>
+                    </div>
+                    <div class="payment-option wallet-payment">
+                        <input type="radio" id="wallet-option" name="payment-method" value="wallet">
+                        <label for="wallet-option">
+                            <i class="fas fa-wallet"></i>
+                            <span>Digital Wallet</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Card Payment Form -->
+                <div class="payment-form card-form" id="card-form">
+                    <h4>Card Details</h4>
+                    <div class="form-group">
+                        <input type="text" placeholder="Cardholder Name" id="card-name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Card Number (16 digits)" id="card-number" maxlength="16" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" placeholder="MM/YY" id="card-expiry" maxlength="5" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="CVV" id="card-cvv" maxlength="3" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UPI Payment Form -->
+                <div class="payment-form upi-form" id="upi-form" style="display: none;">
+                    <h4>UPI Details</h4>
+                    <div class="form-group">
+                        <input type="email" placeholder="Enter UPI ID (e.g., yourname@upi)" id="upi-id" required>
+                    </div>
+                    <p class="upi-note">Note: You will receive a payment request on your UPI app</p>
+                </div>
+
+                <!-- Wallet Payment Form -->
+                <div class="payment-form wallet-form" id="wallet-form" style="display: none;">
+                    <h4>Wallet Payment</h4>
+                    <div class="wallet-options">
+                        <button type="button" class="wallet-btn"><i class="fab fa-google"></i> Google Pay</button>
+                        <button type="button" class="wallet-btn"><i class="fas fa-mobile-alt"></i> Apple Pay</button>
+                        <button type="button" class="wallet-btn"><i class="fas fa-wallet"></i> Amazon Pay</button>
+                    </div>
+                </div>
+
+                <div class="payment-summary">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal-amount">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span>Free</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total Amount</span>
+                        <span id="total-payment-amount">$0.00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="payment-footer">
+                <button class="btn btn-secondary" id="cancel-payment">Cancel</button>
+                <button class="btn btn-primary" id="pay-now-btn">Pay Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Modal -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3>Your Shopping Cart</h3>
+                <button class="close-cart" id="close-cart">&times;</button>
+            </div>
+            <div class="cart-body">
+                <div class="cart-items" id="cart-items">
+                    <!-- Cart items will be dynamically loaded here -->
+                    <div class="empty-cart" id="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Your cart is empty</p>
+                    </div>
+                </div>
+                <div class="cart-summary">
+                    <div class="cart-total">
+                        <span>Total:</span>
+                        <span class="total-amount">$0.00</span>
+                    </div>
+                    <button class="btn btn-primary btn-block" id="checkout-btn">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Book Haven</h3>
+                    <p>Your favorite online bookstore since 2010. We're committed to bringing you the best selection of books at great prices.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#books">Books</a></li>
+                        <li><a href="#authors">Authors</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Book Street, Reading City</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-envelope"></i> info@bookhaven.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Book Haven. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
